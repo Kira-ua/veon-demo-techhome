@@ -1,0 +1,29 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { asset, contacts, FUTURE_NOTE, type Model } from "../data/site";
+interface Props { model: Model; index: number; }
+const { model, index } = Astro.props;
+---
+<li class="model" data-reveal style={`--reveal-delay:${index * 60}ms`}>
+  <div class="model__photo">
+    <img
+      src={asset(`img/${model.img}-100.webp`)}
+      srcset={`${asset(`img/${model.img}-100.webp`)} 100w`}
+      sizes="100px"
+      width="100"
+      height="100"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="model__body">
+  <h3 class="model__name"><FutureLink note={FUTURE_NOTE}>{model.name}</FutureLink></h3>
+  <p class="model__price"><span class="num">{model.price}</span>&nbsp;<span class="unit">₴</span></p>
+  <ul class="model__terms">
+    {model.mount && <li>Монтаж стандарт* за акцією</li>}
+    {model.gift && <li>Подарунок: антивібраційні опори Tecnosystemi S30</li>}
+  </ul>
+  </div>
+  <a class="btn btn--outline model__call" href={contacts.phoneMain.href} aria-label={`Замовити дзвінком ${model.name}`}>Замовити дзвінком</a>
+</li>

@@ -1,0 +1,94 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, nav, catalog, FUTURE_NOTE } from "../data/site";
+---
+<header class="site-header" data-header data-rec="R-116">
+  <div class="container site-header__row">
+    <Logo />
+
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul class="site-nav__list">
+        <li>
+          <details class="catalog-menu" data-catalog-menu>
+            <summary class="site-nav__link">Каталог<Icon name="chevron" size={16} class="catalog-menu__chevron" /></summary>
+            <div class="catalog-panel">
+              <div class="container catalog-panel__grid">
+                {catalog.map((group) => (
+                  <div class="catalog-panel__group">
+                    <p class="catalog-panel__title">{group.title}</p>
+                    <ul>
+                      {group.items.map((item) => (
+                        <li><FutureLink note={FUTURE_NOTE}>{item}</FutureLink></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        </li>
+        {nav.map((item) => (
+          <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-phone" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+      <a class="btn btn--outline btn--s header-viber" href={contacts.viber.href}>
+        <Icon name="viber" size={18} />Viber
+      </a>
+      <span class="lang">
+        <span class="lang__current" aria-current="true" lang="uk">UA</span>
+        <FutureLink note="Російська версія з'явиться в повній версії сайту">RU</FutureLink>
+      </span>
+
+      <a class="btn btn--signal btn--s header-call" href={contacts.phoneMain.href}>
+        <Icon name="phone" size={18} />Подзвонити
+      </a>
+
+      <details class="mnav" data-mnav>
+        <summary class="mnav__toggle" aria-label="Меню">
+          <Icon name="menu" size={24} class="mnav__open" />
+          <Icon name="close" size={24} class="mnav__close" />
+        </summary>
+        <div class="mnav__panel">
+          <div class="container mnav__inner">
+            <ul class="mnav__links">
+              {nav.map((item) => (
+                <li><a href={item.href} data-mnav-link>{item.label}</a></li>
+              ))}
+            </ul>
+            <details class="mnav__catalog">
+              <summary>Каталог<Icon name="chevron" size={20} /></summary>
+              {catalog.map((group) => (
+                <div class="mnav__group">
+                  <p class="mnav__group-title">{group.title}</p>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li><FutureLink note={FUTURE_NOTE}>{item}</FutureLink></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </details>
+            <div class="mnav__lang">
+              <span aria-current="true">Українська</span>
+              <FutureLink note="Російська версія з'явиться в повній версії сайту">Російська версія (RU)</FutureLink>
+            </div>
+            <div class="mnav__actions">
+              <a class="btn btn--signal" style="white-space: nowrap" href={contacts.phoneMain.href}><Icon name="phone" />Подзвонити {contacts.phoneMain.label}</a>
+              <div class="btn-pair">
+                <a class="btn btn--outline" href={contacts.viber.href}><Icon name="viber" />Viber</a>
+                <a class="btn btn--outline" href={contacts.telegram.href} data-rec="R-113"><Icon name="telegram" />Telegram</a>
+              </div>
+              <p class="hours-line">{contacts.hoursLine}</p>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

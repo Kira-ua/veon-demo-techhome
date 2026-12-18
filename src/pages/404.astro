@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import { contacts } from "../data/site";
+---
+<Base lang="uk" title="Сторінку не знайдено | ТехДом" description="Такої сторінки немає. Поверніться на головну ТехДому або подзвоніть (067) 401-23-19.">
+  <section class="container notfound" style="padding-block: var(--space-4xl);">
+    <Logo href={import.meta.env.BASE_URL} label="ТехДом, на головну" />
+    <h1 class="h2" style="margin-top: var(--space-2xl);">Такої сторінки немає</h1>
+    <p class="lead">Поверніться на головну або подзвоніть, підкажемо.</p>
+    <p style="margin-top: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+      <a class="btn btn--outline" href={import.meta.env.BASE_URL}>На головну</a>
+      <a class="btn btn--signal" style="white-space: nowrap" href={contacts.phoneMain.href}>Подзвонити {contacts.phoneMain.label}</a>
+    </p>
+  </section>
+</Base>

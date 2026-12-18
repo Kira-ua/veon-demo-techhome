@@ -1,0 +1,327 @@
+---
+// Homepage DEMO «ТехДом» by design/concept.md («Чесний розрахунок») and ux/demo-home.md.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import Icon from "../components/Icon.astro";
+import FutureLink from "../components/FutureLink.astro";
+import ModelTile from "../components/ModelTile.astro";
+import { asset, contacts, sizing, models, brands, installVariants, services, catalog, FUTURE_NOTE } from "../data/site";
+
+const title = "Кондиціонери з установкою в Києві — продаж, монтаж, сервіс | ТехДом";
+const description =
+  "Кондиціонери Olmo, Bosch, AUX, Cooper&Hunter, Mitsubishi Heavy з монтажем у Києві. Підбір потужності за площею, оплата частинами. Тел. (067) 401-23-19.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  name: "ТехДом",
+  telephone: ["+380674012319", "+380632332736"],
+  email: "dslv@techhome.kiev.ua",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Козацька, 122, 2 поверх",
+    addressLocality: "Київ",
+    postalCode: "03022",
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "09:00", closes: "17:00" },
+  ],
+  sameAs: [contacts.facebook, contacts.youtube],
+};
+const hero = models[0];
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={asset("fonts/geologica-cyrillic.woff2")} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={asset("img/techhome-mark-260.webp")} type="image/webp" />
+    <meta name="theme-color" content="#F3F6F9" />
+    <script type="application/ld+json" data-rec="R-203" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Header slot="header" />
+
+  <!-- 1. hero -->
+  <Section id="hero" rec="R-101,R-201,G-R002,M-R004" class="hero">
+    <div class="container hero__grid">
+      <h1 class="hero__title">Продаємо, встановлюємо й обслуговуємо кондиціонери в Києві</h1>
+      <div class="hero__copy">
+        <p class="hero__lead">Підберемо потужність під вашу кімнату, продамо й змонтуємо. Офіс на вул. Козацькій, 122.</p>
+        <div class="hero__actions">
+          <a class="btn btn--signal hero__call" href={contacts.phoneMain.href}>
+            <Icon name="phone" />Подзвонити {contacts.phoneMain.label}
+          </a>
+          <div class="btn-pair">
+            <a class="btn btn--outline" href={contacts.viber.href}><Icon name="viber" />Viber</a>
+            <a class="btn btn--outline" href={contacts.telegram.href} data-rec="R-113"><Icon name="telegram" />Telegram</a>
+          </div>
+        </div>
+        <p class="hours-line">{contacts.hoursLine}</p>
+      </div>
+
+      <figure class="check" aria-labelledby="check-caption">
+        <div class="check__head">
+          <img
+            class="check__photo"
+            src={asset(`img/${hero.img}-100.webp`)}
+            srcset={`${asset(`img/${hero.img}-100.webp`)} 100w`}
+            sizes="100px"
+            width="100"
+            height="100"
+            alt={`Кондиціонер ${hero.name}`}
+            fetchpriority="high"
+          />
+          <p class="check__model">{hero.name}</p>
+        </div>
+        <dl class="check__rows">
+          <div class="check__row">
+            <dt>кондиціонер</dt>
+            <dd><span class="num">{hero.price}</span>&nbsp;<span class="unit">₴</span></dd>
+          </div>
+          <div class="check__row">
+            <dt>монтаж стандарт*</dt>
+            <dd><span class="num">+ 5&nbsp;500</span>&nbsp;<span class="unit">₴</span></dd>
+          </div>
+        </dl>
+        <figcaption id="check-caption" class="check__note">*Акція до 30 грудня, склад робіт уточнює менеджер. Ціни станом на 18.12.2026.</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 2. tasks -->
+  <Section id="tasks" rec="R-102" class="tasks">
+    <div class="container">
+      <h2 class="h2 tasks__title">З чим до нас звертаються</h2>
+      <ul class="tasks__list">
+        <li>
+          <a class="task" href="#sizing">
+            <span class="task__title">Купити і встановити</span>
+            <span class="task__text">Підбір потужності, моделі з ціною, монтаж</span>
+          </a>
+        </li>
+        <li>
+          <a class="task" href="#installation">
+            <span class="task__title">Встановити куплений</span>
+            <span class="task__text">Монтаж, закладка магістралі</span>
+          </a>
+        </li>
+        <li>
+          <a class="task" href="#services">
+            <span class="task__title">Сервіс і ремонт</span>
+            <span class="task__text">Обслуговування, ремонт, демонтаж</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 3. sizing: signature «лінійка площі» -->
+  <Section id="sizing" rec="R-103,S-R008" class="sizing band band--deep">
+    <div class="container sizing__grid">
+      <div class="sizing__intro">
+        <h2 class="h2">Яка потужність потрібна вашій кімнаті</h2>
+        <p class="lead">Оберіть площу кімнати. Діапазони взяті з калькулятора ТехДому.</p>
+      </div>
+
+      <fieldset class="ruler" data-ruler>
+        <legend class="ruler__legend">Площа кімнати</legend>
+        <div class="ruler__track">
+          {sizing.map((s, i) => (
+            <span class="ruler__seg" style={`--span:${s.span}`}>
+              <input type="radio" name="area" id={s.id} value={s.id} checked={i === 0} />
+              <label for={s.id}><span class="ruler__num">{s.area}</span> <span class="ruler__unit">м²</span></label>
+            </span>
+          ))}
+          <span class="ruler__marker" aria-hidden="true"></span>
+        </div>
+      </fieldset>
+
+      <div class="sizing__result">
+        <div class="result-stack">
+          {sizing.map((s) => (
+            <div class={`result result--${s.id}`} data-result={s.id}>
+              <p class="result__btu"><span class="num">{s.btu}</span> <span class="unit">BTU/год</span></p>
+              <p class="result__kw"><span class="num">{s.kw}</span> кВт для кімнати {s.area}&nbsp;м²</p>
+            </div>
+          ))}
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-sizing-live></p>
+        <a class="btn btn--light sizing__call" href={contacts.phoneMain.href}>
+          <Icon name="phone" />Підберемо модель за дзвінком
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. models -->
+  <Section id="models" rec="R-104" class="models">
+    <div class="container">
+      <div class="models__head">
+        <h2 class="h2">Моделі з ціною та монтажем</h2>
+        <p class="models__terms">*Монтаж стандарт за 5&nbsp;500&nbsp;₴ діє за акцією до 30 грудня для моделей з позначкою. Ціни станом на 18.12.2026.</p>
+      </div>
+      <ul class="models__grid" aria-label="Моделі кондиціонерів з цінами">
+        {models.map((m, i) => <ModelTile model={m} index={i} />)}
+      </ul>
+      <p class="models__brands">У каталозі також: {brands}.</p>
+    </div>
+  </Section>
+
+  <!-- 5. installation -->
+  <Section id="installation" rec="R-105,R-107" class="install">
+    <div class="container install__grid">
+      <div class="install__offer">
+        <h2 class="h2">Встановлення кондиціонера</h2>
+        <p class="install__figure"><span class="num">5&nbsp;500</span>&nbsp;<span class="unit">₴</span></p>
+        <p class="install__cond">Монтаж стандарт за акцією до 30 грудня, склад робіт уточнює менеджер.</p>
+        <a class="btn btn--signal" href={contacts.phoneMain.href}><Icon name="phone" />Домовитися про монтаж</a>
+      </div>
+      <div class="install__variants">
+        <ol class="variants">
+          {installVariants.map((v) => (
+            <li class="variant">
+              <h3 class="variant__title">{v.title}</h3>
+              <p class="variant__text">{v.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="install__more">
+          <p>Також</p>
+          <ul>
+            <li><FutureLink note={FUTURE_NOTE}>Встановлення напівпромислових кондиціонерів</FutureLink></li>
+            <li><FutureLink note={FUTURE_NOTE}>Закладка магістралі під кондиціонер</FutureLink></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. services -->
+  <Section id="services" rec="R-105" class="services band band--paper2">
+    <div class="container services__grid">
+      <div class="services__head">
+        <h2 class="h2">Сервіс, ремонт, демонтаж</h2>
+        <p class="lead">Для кондиціонерів, які вже працюють. Ціну робіт назве менеджер.</p>
+      </div>
+      <div class="services__cta">
+        <div class="services__actions">
+          <a class="btn btn--signal" href={contacts.phoneMain.href}><Icon name="phone" />Подзвонити</a>
+          <a class="btn btn--outline" href={contacts.viber.href}><Icon name="viber" />Viber</a>
+        </div>
+        <p class="hours-line">{contacts.hoursLine}; Сб–Нд — пишіть у Viber або Telegram</p>
+      </div>
+      <ul class="services__list">
+        {services.map((s, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 60}ms`}><FutureLink note={FUTURE_NOTE}>{s}</FutureLink></li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 7–9. payment, catalog, proof: one quiet section, ids kept on sub-blocks in concept order -->
+  <Section id="payment" class="more">
+    <div class="container">
+      <div class="pay">
+        <h2 class="h2 pay__title">Можна частинами</h2>
+        <dl class="pay__facts">
+          <div>
+            <dt>Розстрочка</dt>
+            <dd>«Оплата частинами» і «Миттєва розстрочка», умови назве менеджер</dd>
+          </div>
+          <div>
+            <dt>Самовивіз</dt>
+            <dd>вул. Козацька, 122, 2 поверх, за домовленістю з менеджером</dd>
+          </div>
+          <div>
+            <dt>Доставка</dt>
+            <dd><FutureLink note={FUTURE_NOTE}>Доставка та оплата</FutureLink></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div id="catalog" class="catalog">
+        <h2 class="h2">Що ще є в каталозі</h2>
+        <div class="catalog__cols">
+          {catalog.map((group) => (
+            <details class="catalog__group" open data-acc>
+              <summary class="catalog__title"><h3>{group.title}</h3><Icon name="chevron" size={22} /></summary>
+              <ul class="catalog__list">
+                {group.items.map((item) => (
+                  <li><FutureLink note={FUTURE_NOTE}>{item}</FutureLink></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div id="proof" class="proof" data-rec="R-115,R-114,R-108,S-R007">
+        <h2 class="h2 proof__title">Наші роботи і відео</h2>
+        <ul class="proof__list">
+          <li>
+            <a class="proof__row" href={contacts.youtube} rel="noopener" target="_blank">
+              <Icon name="youtube" size={24} /><span class="proof__name">Канал ТехДому на YouTube</span><span class="proof__meta">138 відео</span>
+            </a>
+          </li>
+          <li>
+            <a class="proof__row" href={contacts.facebook} rel="noopener" target="_blank">
+              <Icon name="facebook" size={24} /><span class="proof__name">Сторінка ТехДому у Facebook</span><span class="proof__meta">4,2 тис. читачів</span>
+            </a>
+          </li>
+          <li class="proof__row proof__row--future">
+            <FutureLink note={FUTURE_NOTE}><span class="proof__name">Наші роботи</span></FutureLink><span class="proof__meta">приклади виконаних робіт</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 10. contacts -->
+  <Section id="contacts" rec="R-106" class="contacts band band--brand">
+    <div class="container contacts__grid">
+      <div class="contacts__main">
+        <h2 class="h2">Подзвоніть або напишіть</h2>
+        <a class="contacts__phone" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+        <div class="contacts__actions">
+          <a class="btn btn--light" href={contacts.viber.href}><Icon name="viber" />Viber</a>
+          <a class="btn btn--light" href={contacts.telegram.href} data-rec="R-113"><Icon name="telegram" />Telegram</a>
+        </div>
+      </div>
+      <dl class="contacts__facts">
+        <div>
+          <dt>Ще телефон</dt>
+          <dd><a href={contacts.phoneSecond.href}>{contacts.phoneSecond.label}</a></dd>
+        </div>
+        <div>
+          <dt>Пошта</dt>
+          <dd><a href={contacts.email.href}>{contacts.email.label}</a></dd>
+        </div>
+        <div>
+          <dt>Офіс</dt>
+          <dd>
+            {contacts.address.street}, {contacts.address.city}<br />{contacts.address.metro}<br />
+            <a class="contacts__map" href={contacts.address.map} rel="noopener" target="_blank"><Icon name="pin" />Маршрут на карті</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Графік</dt>
+          <dd>
+            {contacts.hours.map((h) => (<>{`${h.days} ${h.time}`}<br /></>))}
+            Сб і Нд: пишіть у Viber, Telegram або на пошту
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/page";
+</script>

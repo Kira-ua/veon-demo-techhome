@@ -1,0 +1,137 @@
+/* Hallmark · theme: custom · idea: "Чесний розрахунок: від м² кімнати до моделі, монтажу й дзвінка" · vibe: "прозорі ціни, світла стіна, теплий дзвінок" · paper #F3F6F9 · accent #F39321 · faces Geologica / Fixel Text · posture: full palette · axes: light/geometric-sans/chromatic-orange · hero: H1 на 8 колонок, дії зліва, справа чек моделі й монтажу · nav: логотип, 6 пунктів, номер текстом, Viber · footer: одна смуга з контактами · signature: лінійка площі · surface: absolute white for product tiles */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (фото товарів клієнта лише 100 px), плитки тримають ціна і назва, фото не розтягуємо */
+/* Hallmark · waive 7b · плитки товарів #FFFFFF · фото товарів клієнта зняті на білому, плитка мусить збігатися з фоном фото (client product photos of the Olmo, Bosch, AUX and Mitsubishi Heavy units are shot on pure white; white type on the brand blue fields keeps 5:1 contrast) */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system for the whole site. */
+
+@font-face {
+  font-family: "Geologica";
+  src: url("/fonts/geologica-cyrillic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  src: url("/fonts/geologica-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+20B4;
+}
+@font-face {
+  font-family: "Fixel Text";
+  src: url("/fonts/FixelText-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fixel Text";
+  src: url("/fonts/FixelText-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colour roles (concept.md, «Дизайн-система для FULL») */
+  --color-paper: #F3F6F9;
+  --color-surface: #FFFFFF;
+  --color-ink: #13263A;
+  --color-muted: #4A5D70;
+  --color-line: #C9D3DD;
+  --color-field-deep: #0A4F86;
+  --color-field-brand: #0973BA;
+  --color-sky: #4CB6EA;
+  --color-signal: #F39321;
+  --color-signal-hover: #E0821A;
+  --color-on-field: #FFFFFF;
+  --color-paper-2: #E6EDF3;
+  --color-field-hover: #E3ECF4;
+  --color-field-deep-hover: #1C639E;
+  --color-focus: #13263A;
+  --color-focus-on-field: #FFFFFF;
+  --color-shadow: rgb(19 38 58 / 0.08);
+
+  /* Base names used by demo-base global.css */
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-signal);
+
+  /* Type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+  --text-h1: clamp(2.125rem, 1.2rem + 4.2vw, 4.75rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+  --text-figure: clamp(2.75rem, 1rem + 6.6vw, 9rem);
+  --text-price: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem);
+  --text-title: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-bold: 600;
+
+  /* Space: 4/8 scale */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+  --space-6xl: 160px;
+  --gutter: 24px;
+  --space: clamp(20px, 5vw, 64px);
+  --container: 1360px;
+
+  /* Section rhythm: different gaps, phone first */
+  --gap-s: var(--space-3xl);
+  --gap-m: var(--space-4xl);
+  --gap-l: var(--space-4xl);
+
+  /* Shapes */
+  --radius: 8px;
+  --radius-tile: 4px;
+  --line: 1px;
+  --ring: 3px;
+  --btn-h: 52px;
+  --btn-h-s: 48px;
+  --header-h: 56px;
+  --bar-h: 64px;
+  --shadow: 0 1px 2px var(--color-shadow);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --dur: 500ms;
+  --dur-micro: 120ms;
+  --dur-short: 240ms;
+  --dur-marker: 320ms;
+  --dur-bar: 280ms;
+  --dur-check: 400ms;
+
+  /* Layers */
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-menu: 400;
+  --z-tip: 600;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gap-s: var(--space-4xl);
+    --gap-m: var(--space-5xl);
+    --gap-l: var(--space-6xl);
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 72px;
+    --dur-check: 600ms;
+  }
+}

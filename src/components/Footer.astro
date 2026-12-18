@@ -1,0 +1,28 @@
+---
+// One band on paper with the real contacts (I-101) and future pages as FutureLink. No years (R-108).
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, FUTURE_NOTE } from "../data/site";
+const pages = ["Доставка та оплата", "Гарантія", "Про компанію", "Статті"];
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo />
+    </div>
+    <div class="site-footer__contact">
+      <a class="site-footer__phone" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+      <p>{contacts.address.street}, Київ, {contacts.address.metro}</p>
+      <p>{contacts.hoursLine}</p>
+    </div>
+    <ul class="site-footer__social">
+      <li><a class="link" href={contacts.facebook} rel="noopener" target="_blank"><Icon name="facebook" />Facebook</a></li>
+      <li><a class="link" href={contacts.youtube} rel="noopener" target="_blank"><Icon name="youtube" />YouTube</a></li>
+    </ul>
+    <ul class="site-footer__pages">
+      {pages.map((p) => <li><FutureLink note={FUTURE_NOTE}>{p}</FutureLink></li>)}
+    </ul>
+    <p class="site-footer__legal">© ТехДом</p>
+  </div>
+</footer>

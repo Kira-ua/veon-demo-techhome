@@ -1,0 +1,10 @@
+---
+// Bottom action bar for phones (R-112): appears after #hero, hides in #contacts. Page padding reserves its height (I-106).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<div class="callbar" data-callbar data-rec="R-112,S-R009">
+  <a class="btn btn--signal callbar__call" href={contacts.phoneMain.href}><Icon name="phone" />Подзвонити</a>
+  <a class="btn btn--outline callbar__icon" href={contacts.viber.href} aria-label="Написати у Viber"><Icon name="viber" size={22} /></a>
+  <a class="btn btn--outline callbar__icon" href={contacts.telegram.href} aria-label="Написати в Telegram" data-rec="R-113"><Icon name="telegram" size={22} /></a>
+</div>

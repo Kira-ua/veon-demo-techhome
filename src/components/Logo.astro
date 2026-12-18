@@ -1,0 +1,19 @@
+---
+// Client logo: the mark cropped from design/client-logo-540.png (no redraw, the Russian subtitle cut off)
+// and the Ukrainian caption as live text (R-111). Links to the start of the page.
+interface Props { class?: string; caption?: boolean; href?: string; label?: string; }
+const { class: cls, caption = true, href = "#hero", label = "ТехДом, кліматична компанія, на початок сторінки" } = Astro.props;
+import { asset } from "../data/site";
+---
+<a class:list={["brand", cls]} href={href} aria-label={label} data-rec="R-111">
+  <img
+    class="brand__mark"
+    src={asset("img/techhome-mark-260.webp")}
+    srcset={`${asset("img/techhome-mark-260.webp")} 260w, ${asset("img/techhome-mark-520.webp")} 520w`}
+    sizes="120px"
+    width="260"
+    height="96"
+    alt=""
+  />
+  {caption && <span class="brand__caption">кліматична компанія</span>}
+</a>
